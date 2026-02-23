@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PVG Trends Cloth Center - Billing</title>
+<link rel="stylesheet" href="./css/style.css">
+<link rel="stylesheet" href="./js/script.js">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <img src="./assets/pvg.png" alt="Logo" class="logo" onerror="this.style.display='none'"> 
+        <div class="title">
+            <h1>PVG TRENDS</h1>
+            <h2>Men's Cloth Center</h2>
+            <h3>Sangamner</h3>
+        </div>
+    </div>
+
+    <div class="top-row">
+        <div class="customer">
+            <input type="text" id="customerName" placeholder="Customer Name">
+            <input type="text" id="customerMobile" placeholder="Mobile Number">
+        </div>
+
+        <div class="datetime">
+            <div>Date: <span id="currentDate"></span></div>
+            <div>Time: <span id="currentTime"></span></div>
+        </div>
+    </div>
+
+    <input type="text" id="barcodeInput" placeholder="Scan Barcode Here" autofocus>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Item Name</th>
+                <th>Price (₹)</th>
+                <th>Qty</th>
+                <th>Total (₹)</th>
+            </tr>
+        </thead>
+        <tbody id="billBody"></tbody>
+    </table>
+
+    <div class="summary">
+        <p>Subtotal: ₹ <span id="subtotal">0</span></p>
+        
+        <p class="discount-box">
+            Discount 
+            (<input type="number" id="discountInput" value="0" min="0" max="100">%) 
+            : - ₹ <span id="discountVal">0</span>
+        </p>
+        
+        <h2>Grand Total: ₹ <span id="grandTotal">0</span></h2>
+    </div>
+
+    <div class="btn-group">
+        <button class="btn-print" onclick="printBill()">Print & Save Bill</button>
+        <button class="btn-history" onclick="toggleHistory()">View History</button>
+        <button class="btn-clear" onclick="clearCart()">Clear Cart</button>
+    </div>
+
+</div>
+
+<div id="historyModal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="toggleHistory()">&times;</span>
+        <h2>Past Bills History</h2>
+        <button onclick="clearHistory()" style="background:#c62828; color:white; width:150px; padding:5px; font-size:14px; margin-bottom:10px;">Delete History</button>
+        <table class="history-table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Customer</th>
+                    <th>Amt</th>
+                    <th>Disc</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody id="historyBody"></tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>
